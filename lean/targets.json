@@ -24,6 +24,30 @@
           "value": "匹配的下界将确定指数固定时，绝对对数 Weil 高度随奇素数增长的主项。"
         }
       },
+      "review": {
+        "boundary_cases": "The least index is one, giving exponent three. The least odd prime is three, giving a strictly positive iterated logarithm. The polynomial degree is positive.",
+        "correspondence": {
+          "conclusion": "The height is at least the product of twice the index plus one and the natural logarithm of the prime, diminished by the constant times the logarithm of that logarithm.",
+          "correspondence": "Lean sums the real series over odd naturals and uses the full complex root multiset of the normalized primitive integral minimal polynomial. The lower estimate is on the left of the less-than-or-equal comparison.",
+          "definitions": "Definition Three dot Eight and the identity after Definition Three dot Fourteen identify the normalized series. Section Two, subsection Two gives the absolute logarithmic Weil height from the minimal polynomial and its complex roots.",
+          "hypotheses": "The index is a positive natural number and the prime is an odd natural number. Proposition Three dot Eleven supplies algebraicity. The nonnegative real constant depends only on the index.",
+          "reviewer": "site-review-TGlisswkZT1GkcjItwqFtkQhT4R9BHb8WnrXc9TeLhs",
+          "scope": "The separately numbered second item asks for the height bound. The first item asks for the generated field. Proposition Five dot Twelve supplies the comparison upper estimate.",
+          "source_statement": "Section Six, second item, on page nineteen asks for a lower bound matching Proposition Five dot Twelve at a fixed positive index as the odd prime grows."
+        },
+        "dependencies": "Definitions Three dot Eight and Three dot Fourteen identify the value. Proposition Three dot Eleven gives algebraicity. Section Two, subsection Two defines the height. Mathlib supplies the series, logarithms and polynomial operations.",
+        "domains": "The index, prime and odd summation indices are natural numbers. The series and logarithms are real. The polynomial has integer coefficients, is tested for irreducibility over the rationals and is evaluated and factored over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "3a768d44323559ae4239ad7a4a4debb7ccbf8a10bd42bcd20bbb7b643aefe91b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "87cb1bcbbaace5011337de95774cd6eabc1c41a06defbdd2872f3da390457d6c"
+        },
+        "nonvacuity": "The allowed domain includes index one and prime three. Absolute convergence identifies the sum and algebraicity supplies a primitive integral minimal polynomial with positive leading coefficient throughout the domain.",
+        "preparer": "site-publication-59814bbc8453164fa5e4447cc852179be536f99c",
+        "reviewer": "site-review-TGlisswkZT1GkcjItwqFtkQhT4R9BHb8WnrXc9TeLhs",
+        "source_sha256": "e661aa35a1c93bd3ba122a8cd859187a1732f376cf92474d2306fcc4f32cb431",
+        "target_digest": "ba5279f4b9719c0dbc995a5d4d7541dc4605553bdbf0e3499e1e0073cf437b23"
+      },
       "source": {
         "authors": [
           "Jesse D. Wei",
@@ -35,7 +59,7 @@
         "revision": "59814bbc8453164fa5e4447cc852179be536f99c",
         "sha256": "e661aa35a1c93bd3ba122a8cd859187a1732f376cf92474d2306fcc4f32cb431"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ba5279f4b9719c0dbc995a5d4d7541dc4605553bdbf0e3499e1e0073cf437b23"
     }
   }
