@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-012335-E0F6-WeilHeightLowerBoundForCyclotomicApproximants",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$ and an odd prime $p$, define the normalized block-sign Dirichlet series value by\n\n$$A_{n,p}=\\frac{1}{\\pi^{2n+1}}\\sum_{\\substack{j\\ge 1\\\\j\\ \\mathrm{odd}}}\\frac{\\operatorname{sgn}\\!\\left(\\sin\\!\\frac{\\pi j}{4p}\\right)}{j^{2n+1}}.$$\n\nThe value $A_{n,p}$ is algebraic. For an algebraic number $\\alpha$, let $a_0\\prod_{k=1}^{d}(X-\\alpha_k)\\in\\mathbb{Z}[X]$ be its primitive minimal polynomial over the integers, with $a_0>0$. Its absolute logarithmic Weil height is given by\n\n$$h(\\alpha)=\\frac{1}{d}\\left(\\log a_0+\\sum_{k=1}^{d}\\log\\max\\{1,|\\alpha_k|\\}\\right).$$\n\nProve that for every positive integer $n$ there is a real constant $C_n\\ge 0$, depending only on $n$, such that for every odd prime $p$\n\n$$h(A_{n,p})\\ge (2n+1)\\log p-C_n\\log\\log p.$$\n\nThis lower bound would match the upper bound $(2n+1)\\log p+O_n(\\log\\log p)$ proved in Proposition Five dot Twelve.",
+          "title": "Lower bound for the Weil height of cyclotomic approximants",
+          "value": "A matching lower bound would determine the leading term of the absolute logarithmic Weil height as the odd prime grows, with the exponent fixed."
+        },
+        "zh": {
+          "statement": "对正整数 $n$ 和奇素数 $p$，定义归一化的块符号狄利克雷级数值\n\n$$A_{n,p}=\\frac{1}{\\pi^{2n+1}}\\sum_{\\substack{j\\ge 1\\\\j\\ \\mathrm{odd}}}\\frac{\\operatorname{sgn}\\!\\left(\\sin\\!\\frac{\\pi j}{4p}\\right)}{j^{2n+1}}.$$\n\n数 $A_{n,p}$ 是代数数。设 $a_0\\prod_{k=1}^{d}(X-\\alpha_k)\\in\\mathbb{Z}[X]$ 是代数数 $\\alpha$ 的本原整系数最小多项式，且 $a_0>0$。其绝对对数 Weil 高度为\n\n$$h(\\alpha)=\\frac{1}{d}\\left(\\log a_0+\\sum_{k=1}^{d}\\log\\max\\{1,|\\alpha_k|\\}\\right).$$\n\n证明对每个正整数 $n$，存在仅依赖于 $n$ 的实常数 $C_n\\ge 0$，使得对每个奇素数 $p$ 都有\n\n$$h(A_{n,p})\\ge (2n+1)\\log p-C_n\\log\\log p.$$\n\n这个下界与原文命题五点十二证明的上界 $(2n+1)\\log p+O_n(\\log\\log p)$ 相匹配。",
+          "title": "分圆逼近元的 Weil 高度下界",
+          "value": "匹配的下界将确定指数固定时，绝对对数 Weil 高度随奇素数增长的主项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jesse D. Wei",
+          "Guo Wei"
+        ],
+        "locator": "Page nineteen, Section Six, second item, Heights.",
+        "path": "README.md",
+        "prior_credit": "Jesse D. Wei and Guo Wei posed the height question and proved the matching upper estimate in Proposition Five dot Twelve. Their Proposition Three dot Eleven establishes algebraicity, and Theorem Five dot Eight determines the degree and generated field for the same values.",
+        "revision": "59814bbc8453164fa5e4447cc852179be536f99c",
+        "sha256": "e661aa35a1c93bd3ba122a8cd859187a1732f376cf92474d2306fcc4f32cb431"
+      },
+      "state": "preparing",
+      "target_digest": "ba5279f4b9719c0dbc995a5d4d7541dc4605553bdbf0e3499e1e0073cf437b23"
+    }
+  }
 }
