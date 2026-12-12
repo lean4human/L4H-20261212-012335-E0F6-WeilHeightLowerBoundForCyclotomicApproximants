@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index one and prime three are included. The represented domain begins at these two boundaries.",
+      "clause": "quantifier-domain",
+      "conclusion": "The quantifier order gives a uniform lower estimate at fixed index and agrees with the index dependence of the source error term.",
+      "definitions": "The index is a natural number greater than zero. The prime is a natural number satisfying both primality and oddness.",
+      "dependencies": "Proposition Five dot Twelve specifies a fixed positive index and every odd prime. The second item of Section Six uses the same parameters.",
+      "hypotheses": "The constant is nonnegative. The index must be positive and the prime must be odd.",
+      "nonvacuity": "The hypotheses hold at index one and prime three, and the bound also applies to arbitrarily large odd primes.",
+      "quantifiers": "The index is universal and the real constant is chosen for that index before quantifying over the prime. One constant must work for every odd prime.",
+      "scope_and_credit": "Jesse D. Wei and Guo Wei posed the matching lower bound. The uniform constant specifies the dependence of the error term in their second item.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum starts at odd index one. An odd index cannot be a multiple of four times the prime, so the sine is nonzero at each summation index.",
+      "clause": "normalized-series",
+      "conclusion": "The normalized real sum has the same sine sign, denominator power and power of pi as the block-sign formula at block length twice the prime.",
+      "definitions": "The block length is twice the prime. The sine argument therefore has denominator four times the prime. The sum is divided by the indicated power of pi.",
+      "dependencies": "Definition Three dot Eight gives the normalization. Definition Three dot Fourteen and the following identity give the series at twice the prime.",
+      "hypotheses": "The positive index makes the exponent at least three. The sign is bounded in absolute value by one, giving absolute convergence by comparison with the reciprocal-power series.",
+      "nonvacuity": "There are infinitely many odd natural numbers, all with positive denominator. The series of absolute values converges on this whole domain.",
+      "quantifiers": "For each allowed index and prime, the sum ranges over all odd natural numbers. Oddness makes each summation index positive.",
+      "scope_and_credit": "The authors give the identity with the block-sign series. Its specialization at twice the prime yields the approximant in their height question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive degree excludes a constant polynomial as the witness. A rational algebraic value would have a valid degree-one primitive representative.",
+      "clause": "minimal-polynomial",
+      "conclusion": "Irreducibility and vanishing identify the rational minimal polynomial up to scaling. Primitivity and positive leading coefficient determine its normalized integral representative.",
+      "definitions": "The primitive integral witness has positive degree and positive leading coefficient. It is irreducible over the rationals and vanishes at the real approximant embedded in the complex numbers.",
+      "dependencies": "Proposition Three dot Eleven establishes algebraicity, and Section Two, subsection Two uses the integral minimal polynomial for the height.",
+      "hypotheses": "The normalized value is algebraic. Clearing denominators of its rational minimal polynomial, removing content and choosing the positive sign give the integral representative.",
+      "nonvacuity": "Proposition Three dot Eleven puts the value in a number field, ensuring that the polynomial witness exists on the full domain.",
+      "quantifiers": "A polynomial witness is chosen for each allowed index and prime, after the constant for the index has been fixed.",
+      "scope_and_credit": "The authors supply algebraicity and define the height using the minimal polynomial. The frozen target witnesses these data with an integral polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive leading coefficient equals its absolute value. Each truncated root modulus is at least one. The degree is positive.",
+      "clause": "weil-height",
+      "conclusion": "The mapped complex roots and their norms yield precisely the sum in the paper. The Lean denominator is the degree of the same polynomial.",
+      "definitions": "The height is the logarithm of the leading coefficient plus the sum of logarithms of root moduli truncated below by one, divided by the degree.",
+      "dependencies": "Section Two, subsection Two gives the formula. Lean uses the polynomial degree, multiset of complex roots, complex norm and real natural logarithm.",
+      "hypotheses": "The integral polynomial is primitive, of positive degree and irreducible over the rationals, with positive leading coefficient and the normalized value as a root.",
+      "nonvacuity": "The complex polynomial splits over the complex numbers. Positivity of the degree and of the logarithm arguments makes the computed height finite.",
+      "quantifiers": "For each witness polynomial, the sum runs over the full multiset of complex roots and counts their multiplicities.",
+      "scope_and_credit": "This is the height of the authors’ normalized approximant. The height formulas in Theorem Five dot One concern individual cyclotomic weights.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An asymptotic estimate leaves at most finitely many small odd primes. The finite shortfall at each can be divided by its positive iterated logarithm and absorbed by increasing the constant.",
+      "clause": "matching-lower-bound",
+      "conclusion": "Lean puts the proposed lower estimate on the left of the less-than-or-equal sign and the height on the right, agreeing with the manuscript direction.",
+      "definitions": "The main term is the product of twice the index plus one and the natural logarithm of the prime. The error subtracted is the constant times the iterated natural logarithm.",
+      "dependencies": "Proposition Five dot Twelve gives the upper bound with the same main term and error scale. The two estimates together would determine the height to that accuracy.",
+      "hypotheses": "Each odd prime is at least three, so its iterated logarithm is positive. The height is finite because the approximant is algebraic.",
+      "nonvacuity": "The comparison applies at prime three and at arbitrarily large odd primes. Increasing the constant preserves the large-prime bound and its leading coefficient.",
+      "quantifiers": "For every positive index one nonnegative real constant is allowed, and the bound with that constant holds for every odd prime.",
+      "scope_and_credit": "The matching lower bound is the independently numbered second item of the authors’ original paper. The upper estimate and field-generation theorem provide background.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "87cb1bcbbaace5011337de95774cd6eabc1c41a06defbdd2872f3da390457d6c",
+  "repository": "lean4human/L4H-20261212-012335-E0F6-WeilHeightLowerBoundForCyclotomicApproximants",
+  "reviewer_operation": "site-review-TGlisswkZT1GkcjItwqFtkQhT4R9BHb8WnrXc9TeLhs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second item of Section Six in the fixed first version asks for a lower estimate matching Proposition Five dot Twelve at a fixed positive index and through the odd primes. Definition Three dot Eight and the identity following Definition Three dot Fourteen give the approximant, Proposition Three dot Eleven gives algebraicity, and Section Two, subsection Two gives the height. The normalized integral minimal polynomial yields that height exactly. Choosing a single nonnegative constant before quantifying over primes captures the required error scale. Finitely many small-prime exceptions can be absorbed because the iterated logarithm is positive at every odd prime and their heights are finite. The proved upper bound is comparison data. The first item separately asks for the generated field.",
+  "source_digest": "e661aa35a1c93bd3ba122a8cd859187a1732f376cf92474d2306fcc4f32cb431",
+  "target_id": "proposition"
+}

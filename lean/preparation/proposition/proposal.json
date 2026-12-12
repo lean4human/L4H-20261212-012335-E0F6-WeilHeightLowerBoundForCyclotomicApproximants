@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every positive integer $n$ there is a real constant $C_n\\ge 0$, depending only on $n$, such that for every odd prime $p$",
+      "id": "quantifier-domain",
+      "lean_fragment": "  ∀ n : ℕ, 0 < n →\n    ∃ C : ℝ, 0 ≤ C ∧\n      ∀ p : ℕ, Nat.Prime p → Odd p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$ and an odd prime $p$, define the normalized block-sign Dirichlet series value by\n\n$$A_{n,p}=\\frac{1}{\\pi^{2n+1}}\\sum_{\\substack{j\\ge 1\\\\j\\ \\mathrm{odd}}}\\frac{\\operatorname{sgn}\\!\\left(\\sin\\!\\frac{\\pi j}{4p}\\right)}{j^{2n+1}}.$$",
+      "id": "normalized-series",
+      "lean_fragment": "        let normalized : ℝ :=\n          (tsum fun j : {j : ℕ // Odd j} =>\n            Real.sign (Real.sin (Real.pi * (j.val : ℝ) / (4 * (p : ℝ)))) /\n              (j.val : ℝ) ^ (2 * n + 1)) / Real.pi ^ (2 * n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The value $A_{n,p}$ is algebraic. For an algebraic number $\\alpha$, let $a_0\\prod_{k=1}^{d}(X-\\alpha_k)\\in\\mathbb{Z}[X]$ be its primitive minimal polynomial over the integers, with $a_0>0$. Its absolute logarithmic Weil height is given by",
+      "id": "minimal-polynomial",
+      "lean_fragment": "        ∃ f : Polynomial ℤ,\n          f.IsPrimitive ∧\n          0 < f.leadingCoeff ∧\n          0 < f.natDegree ∧\n          Irreducible (f.map (Int.castRingHom ℚ)) ∧\n          f.eval₂ (Int.castRingHom ℂ) (normalized : ℂ) = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The value $A_{n,p}$ is algebraic. For an algebraic number $\\alpha$, let $a_0\\prod_{k=1}^{d}(X-\\alpha_k)\\in\\mathbb{Z}[X]$ be its primitive minimal polynomial over the integers, with $a_0>0$. Its absolute logarithmic Weil height is given by\n\n$$h(\\alpha)=\\frac{1}{d}\\left(\\log a_0+\\sum_{k=1}^{d}\\log\\max\\{1,|\\alpha_k|\\}\\right).$$",
+      "id": "weil-height",
+      "lean_fragment": "          (let roots := (f.map (Int.castRingHom ℂ)).roots\n           let rootLogSum := (roots.map fun z : ℂ => Real.log (max 1 ‖z‖)).sum\n           (2 * (n : ℝ) + 1) * Real.log (p : ℝ) - C * Real.log (Real.log (p : ℝ)) ≤\n             (Real.log (f.leadingCoeff : ℝ) + rootLogSum) / (f.natDegree : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n$ there is a real constant $C_n\\ge 0$, depending only on $n$, such that for every odd prime $p$\n\n$$h(A_{n,p})\\ge (2n+1)\\log p-C_n\\log\\log p.$$\n\nThis lower bound would match the upper bound $(2n+1)\\log p+O_n(\\log\\log p)$ proved in Proposition Five dot Twelve.",
+      "id": "matching-lower-bound",
+      "lean_fragment": "           (2 * (n : ℝ) + 1) * Real.log (p : ℝ) - C * Real.log (Real.log (p : ℝ)) ≤\n             (Real.log (f.leadingCoeff : ℝ) + rootLogSum) / (f.natDegree : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-59814bbc8453164fa5e4447cc852179be536f99c",
+  "reading": {
+    "en": {
+      "contribution": "The proposition uses the equivalent block-sign series and expresses its height through the primitive integral minimal polynomial. It asks for one nonnegative real constant for each positive integer index that works for every odd prime.",
+      "credit": "Jesse D. Wei and Guo Wei posed the height question in the second item of Section Six. They proved algebraicity in Proposition Three dot Eleven and the height upper bound in Proposition Five dot Twelve.",
+      "motivation": "At fixed positive integer index, the paper bounds the absolute logarithmic Weil height of the normalized approximants from above as the odd prime grows. A matching lower bound would determine the leading term with an error bounded by a constant times the logarithm of the logarithm of the prime.",
+      "statement": "For a positive integer $n$ and an odd prime $p$, define the normalized block-sign Dirichlet series value by\n\n$$A_{n,p}=\\frac{1}{\\pi^{2n+1}}\\sum_{\\substack{j\\ge 1\\\\j\\ \\mathrm{odd}}}\\frac{\\operatorname{sgn}\\!\\left(\\sin\\!\\frac{\\pi j}{4p}\\right)}{j^{2n+1}}.$$\n\nThe value $A_{n,p}$ is algebraic. For an algebraic number $\\alpha$, let $a_0\\prod_{k=1}^{d}(X-\\alpha_k)\\in\\mathbb{Z}[X]$ be its primitive minimal polynomial over the integers, with $a_0>0$. Its absolute logarithmic Weil height is given by\n\n$$h(\\alpha)=\\frac{1}{d}\\left(\\log a_0+\\sum_{k=1}^{d}\\log\\max\\{1,|\\alpha_k|\\}\\right).$$\n\nProve that for every positive integer $n$ there is a real constant $C_n\\ge 0$, depending only on $n$, such that for every odd prime $p$\n\n$$h(A_{n,p})\\ge (2n+1)\\log p-C_n\\log\\log p.$$\n\nThis lower bound would match the upper bound $(2n+1)\\log p+O_n(\\log\\log p)$ proved in Proposition Five dot Twelve.",
+      "title": "Lower bound for the Weil height of cyclotomic approximants"
+    },
+    "zh": {
+      "contribution": "冻结命题用等价的块符号级数定义逼近元，并以本原整系数最小多项式表示高度。对每个正整数指标，要求同一个非负实常数适用于所有奇素数。",
+      "credit": "Jesse D. Wei 与 Guo Wei 在第六节第二项提出高度问题，在命题三点十一证明代数性，在命题五点十二证明高度上界。",
+      "motivation": "固定正整数指标时，论文给出了归一化分圆逼近元的绝对对数 Weil 高度随奇素数增长时的上界。匹配的下界将确定高度的主项，误差由仅依赖该指标的常数乘以奇素数的二重自然对数控制。",
+      "statement": "对正整数 $n$ 和奇素数 $p$，定义归一化的块符号狄利克雷级数值\n\n$$A_{n,p}=\\frac{1}{\\pi^{2n+1}}\\sum_{\\substack{j\\ge 1\\\\j\\ \\mathrm{odd}}}\\frac{\\operatorname{sgn}\\!\\left(\\sin\\!\\frac{\\pi j}{4p}\\right)}{j^{2n+1}}.$$\n\n数 $A_{n,p}$ 是代数数。设 $a_0\\prod_{k=1}^{d}(X-\\alpha_k)\\in\\mathbb{Z}[X]$ 是代数数 $\\alpha$ 的本原整系数最小多项式，且 $a_0>0$。其绝对对数 Weil 高度为\n\n$$h(\\alpha)=\\frac{1}{d}\\left(\\log a_0+\\sum_{k=1}^{d}\\log\\max\\{1,|\\alpha_k|\\}\\right).$$\n\n证明对每个正整数 $n$，存在仅依赖于 $n$ 的实常数 $C_n\\ge 0$，使得对每个奇素数 $p$ 都有\n\n$$h(A_{n,p})\\ge (2n+1)\\log p-C_n\\log\\log p.$$\n\n这个下界与原文命题五点十二证明的上界 $(2n+1)\\log p+O_n(\\log\\log p)$ 相匹配。",
+      "title": "分圆逼近元的 Weil 高度下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-012335-E0F6-WeilHeightLowerBoundForCyclotomicApproximants",
+  "review_scope": {
+    "boundary_cases": "The least index is one, giving exponent three. The least odd prime is three, giving a strictly positive iterated logarithm. The polynomial degree is positive.",
+    "correspondence": {
+      "conclusion": "The height is at least the product of twice the index plus one and the natural logarithm of the prime, diminished by the constant times the logarithm of that logarithm.",
+      "correspondence": "Lean sums the real series over odd naturals and uses the full complex root multiset of the normalized primitive integral minimal polynomial. The lower estimate is on the left of the less-than-or-equal comparison.",
+      "definitions": "Definition Three dot Eight and the identity after Definition Three dot Fourteen identify the normalized series. Section Two, subsection Two gives the absolute logarithmic Weil height from the minimal polynomial and its complex roots.",
+      "hypotheses": "The index is a positive natural number and the prime is an odd natural number. Proposition Three dot Eleven supplies algebraicity. The nonnegative real constant depends only on the index.",
+      "reviewer": "site-review-TGlisswkZT1GkcjItwqFtkQhT4R9BHb8WnrXc9TeLhs",
+      "scope": "The separately numbered second item asks for the height bound. The first item asks for the generated field. Proposition Five dot Twelve supplies the comparison upper estimate.",
+      "source_statement": "Section Six, second item, on page nineteen asks for a lower bound matching Proposition Five dot Twelve at a fixed positive index as the odd prime grows."
+    },
+    "dependencies": "Definitions Three dot Eight and Three dot Fourteen identify the value. Proposition Three dot Eleven gives algebraicity. Section Two, subsection Two defines the height. Mathlib supplies the series, logarithms and polynomial operations.",
+    "domains": "The index, prime and odd summation indices are natural numbers. The series and logarithms are real. The polynomial has integer coefficients, is tested for irreducibility over the rationals and is evaluated and factored over the complex numbers.",
+    "nonvacuity": "The allowed domain includes index one and prime three. Absolute convergence identifies the sum and algebraicity supplies a primitive integral minimal polynomial with positive leading coefficient throughout the domain.",
+    "preparer": "site-publication-59814bbc8453164fa5e4447cc852179be536f99c",
+    "reviewer": "site-review-TGlisswkZT1GkcjItwqFtkQhT4R9BHb8WnrXc9TeLhs",
+    "source_sha256": "e661aa35a1c93bd3ba122a8cd859187a1732f376cf92474d2306fcc4f32cb431",
+    "target_digest": "ba5279f4b9719c0dbc995a5d4d7541dc4605553bdbf0e3499e1e0073cf437b23"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jesse D. Wei",
+      "Guo Wei"
+    ],
+    "locator": "Page nineteen, Section Six, second item, Heights.",
+    "path": "README.md",
+    "prior_credit": "Jesse D. Wei and Guo Wei posed the height question and proved the matching upper estimate in Proposition Five dot Twelve. Their Proposition Three dot Eleven establishes algebraicity, and Theorem Five dot Eight determines the degree and generated field for the same values.",
+    "revision": "59814bbc8453164fa5e4447cc852179be536f99c",
+    "sha256": "e661aa35a1c93bd3ba122a8cd859187a1732f376cf92474d2306fcc4f32cb431"
+  },
+  "source_digest": "e661aa35a1c93bd3ba122a8cd859187a1732f376cf92474d2306fcc4f32cb431",
+  "sources": {
+    "README.md": {
+      "sha256": "e661aa35a1c93bd3ba122a8cd859187a1732f376cf92474d2306fcc4f32cb431"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ∃ C : ℝ, 0 ≤ C ∧\n      ∀ p : ℕ, Nat.Prime p → Odd p →\n        let normalized : ℝ :=\n          (tsum fun j : {j : ℕ // Odd j} =>\n            Real.sign (Real.sin (Real.pi * (j.val : ℝ) / (4 * (p : ℝ)))) /\n              (j.val : ℝ) ^ (2 * n + 1)) / Real.pi ^ (2 * n + 1)\n        letI : DecidableEq ℂ := Classical.decEq ℂ\n        ∃ f : Polynomial ℤ,\n          f.IsPrimitive ∧\n          0 < f.leadingCoeff ∧\n          0 < f.natDegree ∧\n          Irreducible (f.map (Int.castRingHom ℚ)) ∧\n          f.eval₂ (Int.castRingHom ℂ) (normalized : ℂ) = 0 ∧\n          (let roots := (f.map (Int.castRingHom ℂ)).roots\n           let rootLogSum := (roots.map fun z : ℂ => Real.log (max 1 ‖z‖)).sum\n           (2 * (n : ℝ) + 1) * Real.log (p : ℝ) - C * Real.log (Real.log (p : ℝ)) ≤\n             (Real.log (f.leadingCoeff : ℝ) + rootLogSum) / (f.natDegree : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "ba5279f4b9719c0dbc995a5d4d7541dc4605553bdbf0e3499e1e0073cf437b23"
+  },
+  "target_id": "proposition"
+}
